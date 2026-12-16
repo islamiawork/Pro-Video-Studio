@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "Cloud-synced video editing project timeline, tracks, clips, and media metadata references.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique project identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Project title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "resolutionWidth": {
+          "type": "integer",
+          "description": "Canvas width in pixels."
+        },
+        "resolutionHeight": {
+          "type": "integer",
+          "description": "Canvas height in pixels."
+        },
+        "fps": {
+          "type": "integer",
+          "description": "Timeline frame rate."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Total timeline duration in seconds."
+        },
+        "tracks": {
+          "type": "array",
+          "description": "Ordered list of timeline tracks (video, audio, text, overlay)."
+        },
+        "clips": {
+          "type": "array",
+          "description": "Timeline clips with trim, transform, effects, keyframes, and audio settings."
+        },
+        "mediaRefs": {
+          "type": "array",
+          "description": "Metadata references to local or sample media assets."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "resolutionWidth",
+        "resolutionHeight",
+        "fps",
+        "duration",
+        "tracks",
+        "clips",
+        "mediaRefs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/VideoProject"
+      },
+      "description": "User-owned cloud-synced video editor projects."
+    }
+  }
+}
